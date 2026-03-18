@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Student Wellness Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-slate-50">
+    <div id="app-container" class="max-w-lg mx-auto bg-white min-h-screen shadow-lg relative pb-20">
+        <!-- Header -->
+        <header class="bg-white/80 backdrop-blur-lg text-slate-800 p-4 shadow-sm sticky top-0 z-10 flex items-center justify-between">
+            <h1 id="header-title" class="text-xl font-bold"></h1>
+            <button id="logout-button" class="text-slate-500 hover:text-emerald-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            </button>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="p-6">
+            <!-- Views will be injected here by JavaScript -->
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="fixed bottom-0 left-0 right-0 max-w-lg mx-auto bg-white border-t border-slate-200 flex justify-around p-2">
+            <button data-view="home" class="nav-button flex flex-col items-center text-emerald-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                <span class="text-xs">Home</span>
+            </button>
+            <button data-view="kit" class="nav-button flex flex-col items-center text-slate-500">
+                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                <span class="text-xs">Discover</span>
+            </button>
+            <button data-view="community" class="nav-button flex flex-col items-center text-slate-500">
+                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2V7a2 2 0 012-2h2m8-4H5a2 2 0 00-2 2v10a2 2 0 002 2h11l4 4V7a2 2 0 00-2-2z"></path></svg>
+                <span class="text-xs">Community</span>
+            </button>
+            <button data-view="mood" class="nav-button flex flex-col items-center text-slate-500">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span class="text-xs">Mood</span>
+            </button>
+        </nav>
+        
+        <!-- Mood Log Modal -->
+        <div id="mood-log-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-20">
+             <div class="bg-white rounded-lg p-6 w-full max-w-sm">
+                <h2 class="text-xl font-bold mb-4">How are you feeling?</h2>
+                <div class="mb-6">
+                    <label for="mood-slider" class="block text-center text-5xl mb-4"><span id="mood-emoji">😐</span></label>
+                    <input id="mood-slider" type="range" min="1" max="10" value="5" class="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    <div class="flex justify-between text-sm text-gray-500 mt-2">
+                        <span>Low</span><span id="mood-value" class="font-bold text-lg text-emerald-600">5</span><span>High</span>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <textarea id="mood-notes" rows="3" class="w-full p-2 border border-gray-300 rounded-lg" placeholder="What's on your mind?"></textarea>
+                </div>
+                <div class="flex gap-2">
+                    <button id="close-mood-modal-btn" class="flex-1 bg-gray-200 text-gray-800 py-2 rounded-lg font-semibold">Cancel</button>
+                    <button id="save-mood-button" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg font-semibold">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
